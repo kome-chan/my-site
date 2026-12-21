@@ -94,6 +94,9 @@ export type HistorySettings = { items: HistoryItem[] };
 export type ActivityItem = { title: string; subtitle: string; description: string };
 export type ActivitiesSettings = { items: ActivityItem[] };
 
+export type VisionItem = { label: string; phrase: string };
+export type VisionSettings = { items: VisionItem[] };
+
 export async function getChairmanSettings(): Promise<ChairmanSettings> {
   return loadYml<ChairmanSettings>("chairman.yml", {
     name: "",
@@ -108,6 +111,19 @@ export async function getHistorySettings(): Promise<HistorySettings> {
     items: [
       { year: "1952年", event: "和田町会 設立" },
       { year: "2002年", event: "創立50周年記念事業実施" },
+    ],
+  });
+}
+
+export async function getVisionSettings(): Promise<VisionSettings> {
+  return loadYml<VisionSettings>("vision.yml", {
+    items: [
+      { label: "ビジョン", phrase: "横浜国大から、次の時代を切り拓く経営者を。" },
+      { label: "コミュニティ", phrase: "世代を超えてつながり、挑戦を支え合う。" },
+      { label: "次世代育成", phrase: "挑戦する人を、挑戦してきた人が支える。" },
+      { label: "母校への愛着", phrase: "和田町から始まる、新たな挑戦。" },
+      { label: "起業家精神", phrase: "挑戦が、次の挑戦を生む。" },
+      { label: "恩送り", phrase: "受け継ぐのは、経験と挑戦する心。" },
     ],
   });
 }
