@@ -38,6 +38,13 @@ export default async function Home() {
   const activitiesSettings = await getActivitiesSettings();
   const members = await getMembers();
 
+  // 会長メッセージを段落に分割し、冒頭の1段落をリード文として扱う
+  const chairmanParagraphs = chairmanSettings.message
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph.length > 0);
+  const [chairmanLead, ...chairmanBody] = chairmanParagraphs;
+
   return (
     <>
       {/* スキップリンク: 通常は非表示、Tab キーで表示 */}
@@ -77,7 +84,7 @@ export default async function Home() {
                 </p>
               </div>
 
-              <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
+              <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
                 <article className="flex flex-col gap-6 border-t border-black/10 pt-10">
                   <div className="flex items-baseline justify-between" aria-hidden="true">
                     <span className="font-serif text-xs tracking-[0.3em] text-accent">01</span>
@@ -123,48 +130,61 @@ export default async function Home() {
                   </ul>
                 </article>
 
-                <article className="flex flex-col gap-6 border-t border-black/10 pt-10">
-                  <div className="flex items-baseline justify-between" aria-hidden="true">
-                    <span className="font-serif text-xs tracking-[0.3em] text-accent">03</span>
-                    <span className="text-xs tracking-[0.3em] text-foreground/40">Message</span>
-                  </div>
-                  <h3 className="font-serif text-2xl font-medium leading-snug text-foreground">
-                    会長メッセージ
-                  </h3>
-                  <div className={`flex flex-col gap-8 ${chairmanSettings.photo ? "md:flex-row md:items-start md:gap-10" : ""}`}>
-                    {/* 左側: テキスト */}
-                    <div className="flex flex-1 flex-col gap-6">
-                      <blockquote className="relative">
+              </div>
+
+              {/* 会長メッセージ: 長文でも読みやすいよう全幅で表示 */}
+              <article className="mt-12 flex flex-col gap-8 border-t border-black/10 pt-10 lg:mt-16">
+                <div className="flex items-baseline justify-between" aria-hidden="true">
+                  <span className="font-serif text-xs tracking-[0.3em] text-accent">03</span>
+                  <span className="text-xs tracking-[0.3em] text-foreground/40">Message</span>
+                </div>
+                {/* 見出し・リード文と写真 */}
+                <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12">
+                  <div className="flex flex-col gap-5">
+                    <h3 className="font-serif text-2xl font-medium leading-snug text-foreground">
+                      会長メッセージ
+                    </h3>
+                    {chairmanLead && (
+                      <p className="relative whitespace-pre-line pl-4 font-serif text-xl leading-relaxed text-foreground sm:text-2xl">
                         <span
                           aria-hidden="true"
                           className="absolute -left-2 -top-4 font-serif text-5xl leading-none text-accent/40"
                         >
-                          "
+                          &#34;
                         </span>
-                        <p className="whitespace-pre-line pl-4 text-sm leading-loose text-foreground/70">
-                          {chairmanSettings.message}
-                        </p>
-                      </blockquote>
-                      <div className="border-t border-black/10 pt-4">
-                        <p className="font-serif text-base text-foreground">{chairmanSettings.name}</p>
-                        <p className="mt-1 text-xs tracking-widest text-foreground/60">
-                          {chairmanSettings.title}
-                        </p>
-                      </div>
-                    </div>
-                    {/* 右側: 写真(ある場合のみ) */}
-                    {chairmanSettings.photo && (
-                      <div className="shrink-0 self-start">
-                        <img
-                          src={chairmanSettings.photo}
-                          alt={`${chairmanSettings.name} 写真`}
-                          className="w-24 rounded-full object-cover md:w-36 aspect-square"
-                        />
-                      </div>
+                        {chairmanLead}
+                      </p>
                     )}
                   </div>
-                </article>
-              </div>
+                  <div className="flex flex-row items-center gap-5 md:w-56 md:flex-col md:items-start md:gap-4">
+                    {chairmanSettings.photo && (
+                      <img
+                        src={chairmanSettings.photo}
+                        alt={`${chairmanSettings.name} 写真`}
+                        className="aspect-square w-24 shrink-0 rounded-full object-cover md:w-36"
+                      />
+                    )}
+                    <div className="md:w-full md:border-t md:border-black/10 md:pt-4">
+                      <p className="font-serif text-base text-foreground">{chairmanSettings.name}</p>
+                      <p className="mt-1 text-xs leading-relaxed tracking-widest text-foreground/60">
+                        {chairmanSettings.title}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 本文: 画面が広いときは2段組みにして縦の長さを抑える */}
+                <div className="lg:columns-2 lg:gap-14">
+                  {chairmanBody.map((paragraph, index) => (
+                    <p
+                      key={index}
+                      className="mb-5 break-inside-avoid whitespace-pre-line text-sm leading-loose text-foreground/70 last:mb-0"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </article>
             </div>
           </section>
 
