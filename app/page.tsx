@@ -95,20 +95,20 @@ export default async function Home() {
                   <h3 className="font-serif text-2xl font-medium leading-snug text-foreground">
                     会の概要
                   </h3>
-                  <p className="text-sm leading-loose text-foreground/70">
+                  <p className="text-base leading-[1.9] text-foreground/80">
                     {aboutSettings.description}
                   </p>
-                  <dl className="mt-2 space-y-3 text-xs tracking-wider text-foreground/60">
+                  <dl className="mt-2 space-y-3 text-sm tracking-wider text-foreground/70">
                     <div className="flex gap-6">
-                      <dt className="w-20 shrink-0 text-accent/80">設立</dt>
+                      <dt className="w-24 shrink-0 text-accent/80">設立</dt>
                       <dd>{aboutSettings.establishedYear}</dd>
                     </div>
                     <div className="flex gap-6">
-                      <dt className="w-20 shrink-0 text-accent/80">会員数</dt>
+                      <dt className="w-24 shrink-0 text-accent/80">会員数</dt>
                       <dd>{aboutSettings.memberCount}</dd>
                     </div>
                     <div className="flex gap-6">
-                      <dt className="w-20 shrink-0 text-accent/80">所在地</dt>
+                      <dt className="w-24 shrink-0 text-accent/80">所在地</dt>
                       <dd>{aboutSettings.location}</dd>
                     </div>
                   </dl>
@@ -116,10 +116,10 @@ export default async function Home() {
                   {historySettings.items.length > 0 && (
                     <div className="mt-4 border-t border-black/5 pt-6">
                       <p className="mb-4 text-xs tracking-[0.2em] text-accent/80">設立経緯</p>
-                      <ul className="space-y-3 text-xs tracking-wider text-foreground/60">
+                      <ul className="space-y-3 text-sm leading-relaxed tracking-wider text-foreground/70">
                         {historySettings.items.map((item) => (
                           <li key={item.year} className="flex gap-6">
-                            <span className="w-20 shrink-0 text-accent/80">{item.year}</span>
+                            <span className="w-24 shrink-0 text-accent/80">{item.year}</span>
                             <span>{item.event}</span>
                           </li>
                         ))}
