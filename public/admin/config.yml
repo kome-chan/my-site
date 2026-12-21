@@ -38,6 +38,8 @@ collections:
       - { label: "タイトル", name: "title", widget: "string" }
       - { label: "本文", name: "body", widget: "markdown" }
       - { label: "サムネイル", name: "thumbnail", widget: "image", required: false }
+      - { label: "添付ファイル", name: "attachment", widget: "file", required: false, hint: "PDFなどを添付すると、記事ページにダウンロードボタンが表示されます" }
+      - { label: "添付ファイルのボタン名", name: "attachmentLabel", widget: "string", required: false, hint: "未入力の場合は「資料をダウンロード」と表示されます" }
 
   - name: "schedule"
     label: "今後の予定"
@@ -130,6 +132,15 @@ collections:
         fields:
           - { label: "Facebook URL", name: "facebook", widget: "string", default: "#", required: false }
           - { label: "X(Twitter) URL", name: "twitter", widget: "string", default: "#", required: false }
+
+      - file: "content/settings/privacy.yml"
+        label: "プライバシーポリシー"
+        name: "privacy"
+        fields:
+          - { label: "ページタイトル", name: "title", widget: "string", default: "プライバシーポリシー" }
+          - { label: "制定日", name: "updatedAt", widget: "string", required: false, hint: "例: 2026年12月21日" }
+          - { label: "前文", name: "intro", widget: "text", required: false, hint: "見出しの下に表示される導入文" }
+          - { label: "本文", name: "body", widget: "markdown", hint: "「## 見出し」で各条項の見出しになります" }
 
       - file: "content/settings/footer.yml"
         label: "フッター・全般"

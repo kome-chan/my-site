@@ -68,6 +68,37 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
               <ReactMarkdown>{item.body}</ReactMarkdown>
             </div>
           )}
+
+          {/* 添付ファイル */}
+          {item.attachment && (
+            <div className="mt-10 border-t border-black/10 pt-10">
+              <p className="mb-4 text-xs tracking-[0.2em] text-accent/80">添付資料</p>
+              <a
+                href={item.attachment}
+                download
+                className="inline-flex items-center gap-3 border border-accent/60 px-6 py-4 text-sm tracking-wider text-accent transition-colors hover:bg-accent hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                {item.attachmentLabel || "資料をダウンロード"}
+              </a>
+            </div>
+          )}
         </article>
       </main>
 

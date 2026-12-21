@@ -97,6 +97,13 @@ export type ActivitiesSettings = { items: ActivityItem[] };
 export type VisionItem = { label: string; phrase: string };
 export type VisionSettings = { items: VisionItem[] };
 
+export type PrivacySettings = {
+  title: string;
+  updatedAt: string;
+  intro: string;
+  body: string;
+};
+
 export async function getChairmanSettings(): Promise<ChairmanSettings> {
   return loadYml<ChairmanSettings>("chairman.yml", {
     name: "",
@@ -112,6 +119,15 @@ export async function getHistorySettings(): Promise<HistorySettings> {
       { year: "1952年", event: "和田町会 設立" },
       { year: "2002年", event: "創立50周年記念事業実施" },
     ],
+  });
+}
+
+export async function getPrivacySettings(): Promise<PrivacySettings> {
+  return loadYml<PrivacySettings>("privacy.yml", {
+    title: "プライバシーポリシー",
+    updatedAt: "",
+    intro: "",
+    body: "",
   });
 }
 

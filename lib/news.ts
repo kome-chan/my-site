@@ -10,6 +10,8 @@ export type NewsItem = {
   body: string;
   thumbnail?: string;
   link?: string;
+  attachment?: string;
+  attachmentLabel?: string;
 };
 
 const CONTENT_DIR = path.join(process.cwd(), "content/news");
@@ -32,6 +34,8 @@ function readFile(filename: string): NewsItem {
     title: String(data.title ?? ""),
     body: content,
     thumbnail: data.thumbnail ?? undefined,
+    attachment: data.attachment ?? undefined,
+    attachmentLabel: data.attachmentLabel ?? undefined,
   };
 }
 

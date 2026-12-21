@@ -81,7 +81,7 @@ export default async function Home() {
                     和田町会について
                   </h2>
                 </div>
-                <p className="max-w-md text-sm leading-loose text-foreground/60">
+                <p className="max-w-lg text-base leading-[1.9] text-foreground/70">
                   横浜国立大学経営者会「和田町会」は、母校で学んだ志を胸に、経営の実践と研鑽を続ける同窓のための集いです。
                 </p>
               </div>
@@ -163,13 +163,7 @@ export default async function Home() {
                       会長メッセージ
                     </h3>
                     {chairmanLead && (
-                      <p className="relative whitespace-pre-line pl-4 font-serif text-xl leading-relaxed text-foreground sm:text-2xl">
-                        <span
-                          aria-hidden="true"
-                          className="absolute -left-2 -top-4 font-serif text-5xl leading-none text-accent/40"
-                        >
-                          &#34;
-                        </span>
+                      <p className="whitespace-pre-line font-serif text-xl leading-relaxed text-foreground sm:text-2xl">
                         {chairmanLead}
                       </p>
                     )}
@@ -215,7 +209,7 @@ export default async function Home() {
                     活動内容
                   </h2>
                 </div>
-                <p className="max-w-md text-sm leading-loose text-foreground/60">
+                <p className="max-w-lg text-base leading-[1.9] text-foreground/70">
                   三つの柱を軸に、会員一人ひとりが経営者としての視座と人間性を高めるための機会を提供しています。
                 </p>
               </div>
@@ -277,11 +271,16 @@ export default async function Home() {
                     今後の予定
                   </h2>
                 </div>
-                <p className="max-w-md text-sm leading-loose text-foreground/60">
+                <p className="max-w-lg text-base leading-[1.9] text-foreground/70">
                   直近の例会・講演会・懇親会の日程をご案内します。詳細は会員向けメールにてご連絡いたします。
                 </p>
               </div>
-              <ul className="divide-y divide-black/10 border-y border-black/10">
+              {schedule.length === 0 && (
+                <p className="border-y border-black/10 py-12 text-center text-sm tracking-wider text-foreground/50">
+                  現在、公開中の予定はありません。決まり次第こちらでご案内します。
+                </p>
+              )}
+              <ul className="divide-y divide-black/10 border-y border-black/10 empty:hidden">
                 {schedule.map((item) => {
                   const inner = (
                     <>
@@ -337,7 +336,7 @@ export default async function Home() {
                     役員・会員紹介
                   </h2>
                 </div>
-                <p className="max-w-md text-sm leading-loose text-foreground/60">
+                <p className="max-w-lg text-base leading-[1.9] text-foreground/70">
                   各界で活躍する会員が、母校への思いと経営への志を共有しています。
                 </p>
               </div>
@@ -593,7 +592,15 @@ export default async function Home() {
               <p className="font-serif text-sm tracking-[0.2em] text-foreground/70 text-center md:text-left">
                 横浜国立大学経営者会 <span className="text-accent">和田町会</span>
               </p>
-              <p className="text-center md:text-right">{footerSettings.copyright}</p>
+              <div className="flex flex-col items-center gap-2 md:flex-row md:gap-6">
+                <Link
+                  href="/privacy"
+                  className={`transition-colors hover:text-accent ${focusRing}`}
+                >
+                  プライバシーポリシー
+                </Link>
+                <p className="text-center md:text-right">{footerSettings.copyright}</p>
+              </div>
             </div>
           </div>
         </footer>
