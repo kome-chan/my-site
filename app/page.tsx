@@ -13,6 +13,7 @@ import {
   getFooterSettings,
   getChairmanSettings,
   getHistorySettings,
+  getVisionSettings,
   getActivitiesSettings,
 } from "@/lib/settings";
 import { getMembers } from "@/lib/members";
@@ -35,6 +36,7 @@ export default async function Home() {
   const footerSettings = await getFooterSettings();
   const chairmanSettings = await getChairmanSettings();
   const historySettings = await getHistorySettings();
+  const visionSettings = await getVisionSettings();
   const activitiesSettings = await getActivitiesSettings();
   const members = await getMembers();
 
@@ -110,24 +112,40 @@ export default async function Home() {
                       <dd>{aboutSettings.location}</dd>
                     </div>
                   </dl>
+                  {/* 設立経緯は会の概要の一部として表示 */}
+                  {historySettings.items.length > 0 && (
+                    <div className="mt-4 border-t border-black/5 pt-6">
+                      <p className="mb-4 text-xs tracking-[0.2em] text-accent/80">設立経緯</p>
+                      <ul className="space-y-3 text-xs tracking-wider text-foreground/60">
+                        {historySettings.items.map((item) => (
+                          <li key={item.year} className="flex gap-6">
+                            <span className="w-20 shrink-0 text-accent/80">{item.year}</span>
+                            <span>{item.event}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </article>
 
                 <article className="flex flex-col gap-6 border-t border-black/10 pt-10">
                   <div className="flex items-baseline justify-between" aria-hidden="true">
                     <span className="font-serif text-xs tracking-[0.3em] text-accent">02</span>
-                    <span className="text-xs tracking-[0.3em] text-foreground/40">History</span>
+                    <span className="text-xs tracking-[0.3em] text-foreground/40">Direction</span>
                   </div>
                   <h3 className="font-serif text-2xl font-medium leading-snug text-foreground">
-                    設立経緯
+                    私たちの方向性
                   </h3>
-                  <ul className="mt-2 space-y-3 text-xs tracking-wider text-foreground/60">
-                    {historySettings.items.map((item) => (
-                      <li key={item.year} className="flex gap-6">
-                        <span className="w-20 shrink-0 text-accent/80">{item.year}</span>
-                        <span>{item.event}</span>
-                      </li>
+                  <dl className="mt-2 flex flex-col gap-5">
+                    {visionSettings.items.map((item) => (
+                      <div key={item.label} className="border-l-2 border-accent/30 pl-5">
+                        <dt className="text-xs tracking-[0.2em] text-accent/80">{item.label}</dt>
+                        <dd className="mt-1.5 font-serif text-base leading-relaxed text-foreground sm:text-lg">
+                          {item.phrase}
+                        </dd>
+                      </div>
                     ))}
-                  </ul>
+                  </dl>
                 </article>
 
               </div>
