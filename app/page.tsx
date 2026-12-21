@@ -3,7 +3,6 @@ import Header from "@/components/Header";
 import HeroSlider from "@/components/HeroSlider";
 import NewsSection from "@/components/NewsSection";
 import { getNews } from "@/lib/news";
-import { getSchedule } from "@/lib/schedule";
 import { getSlides } from "@/lib/slider";
 import {
   getHomeSettings,
@@ -27,7 +26,6 @@ const focusRing =
 export default async function Home() {
   // 日付の新しい順にソート(YYYY.MM.DD 形式は文字列比較で降順ソート可能)
   const news = (await getNews()).sort((a, b) => b.date.localeCompare(a.date));
-  const schedule = await getSchedule();
   const slides = await getSlides();
   const homeSettings = await getHomeSettings();
   const aboutSettings = await getAboutSettings();
@@ -256,71 +254,6 @@ export default async function Home() {
                 </div>
               </div>
               <NewsSection news={news} />
-            </div>
-          </section>
-
-          {/* SCHEDULE */}
-          <section id="schedule" aria-labelledby="schedule-heading">
-            <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-12 lg:py-32">
-              <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                <div>
-                  <p className="mb-4 text-xs tracking-[0.4em] text-accent" aria-hidden="true">
-                    SCHEDULE
-                  </p>
-                  <h2 id="schedule-heading" className="font-serif text-3xl font-medium leading-tight text-foreground sm:text-4xl">
-                    今後の予定
-                  </h2>
-                </div>
-                <p className="max-w-lg text-base leading-[1.9] text-foreground/70">
-                  直近の例会・講演会・懇親会の日程をご案内します。詳細は会員向けメールにてご連絡いたします。
-                </p>
-              </div>
-              {schedule.length === 0 && (
-                <p className="border-y border-black/10 py-12 text-center text-sm tracking-wider text-foreground/50">
-                  現在、公開中の予定はありません。決まり次第こちらでご案内します。
-                </p>
-              )}
-              <ul className="divide-y divide-black/10 border-y border-black/10 empty:hidden">
-                {schedule.map((item) => {
-                  const inner = (
-                    <>
-                      <time className="text-sm tracking-widest text-foreground/60">
-                        {item.date}
-                      </time>
-                      <div className="flex flex-col gap-1">
-                        <p className={`font-serif text-base leading-relaxed text-foreground sm:text-lg ${item.link || item.slug ? "underline-offset-4 decoration-accent/60 group-hover:underline" : ""}`}>
-                          {item.title}
-                        </p>
-                        <p className="text-sm leading-loose text-foreground/60">{item.note}</p>
-                      </div>
-                    </>
-                  );
-                  const rowClass = "group grid gap-3 py-8 md:grid-cols-[140px_1fr] md:items-start md:gap-8";
-                  return (
-                    <li key={item.slug || item.title}>
-                      {item.link ? (
-                        <a
-                          href={item.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`${rowClass} transition-colors hover:text-accent ${focusRing}`}
-                        >
-                          {inner}
-                        </a>
-                      ) : item.slug ? (
-                        <Link
-                          href={`/schedule/${item.slug}`}
-                          className={`${rowClass} transition-colors hover:text-accent ${focusRing}`}
-                        >
-                          {inner}
-                        </Link>
-                      ) : (
-                        <div className={rowClass}>{inner}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
             </div>
           </section>
 
@@ -560,7 +493,6 @@ export default async function Home() {
                 <ul className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm tracking-wider text-foreground/60">
                   {[
                     { label: "和田町会について", href: "#about" },
-                    { label: "今後の予定", href: "#schedule" },
                     { label: "活動内容", href: "#activities" },
                     { label: "入会案内", href: "#join" },
                     { label: "会員紹介", href: "#members" },

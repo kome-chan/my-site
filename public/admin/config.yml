@@ -41,17 +41,6 @@ collections:
       - { label: "添付ファイル", name: "attachment", widget: "file", required: false, hint: "PDFなどを添付すると、記事ページにダウンロードボタンが表示されます" }
       - { label: "添付ファイルのボタン名", name: "attachmentLabel", widget: "string", required: false, hint: "未入力の場合は「資料をダウンロード」と表示されます" }
 
-  - name: "schedule"
-    label: "今後の予定"
-    folder: "content/schedule"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{uuid_short}}"
-    fields:
-      - { label: "日付", name: "date", widget: "datetime" }
-      - { label: "イベント名", name: "title", widget: "string" }
-      - { label: "補足", name: "note", widget: "text" }
-      - { label: "詳細", name: "body", widget: "markdown", required: false }
-
   - name: "settings"
     label: "サイト設定"
     files:

@@ -6,7 +6,6 @@ const navItems = [
   { label: "和田町会について", href: "#about" },
   { label: "活動内容", href: "#activities" },
   { label: "お知らせ", href: "#news" },
-  { label: "今後の予定", href: "#schedule" },
   { label: "会員紹介", href: "#members" },
   { label: "入会案内", href: "#join" },
   { label: "SNS", href: "#sns" },
