@@ -108,9 +108,9 @@ export default function HeroSlider({ slides, catchphrase, since, subtext }: Prop
             aria-label="前の画像へ"
             onClick={prev}
             onKeyDown={onClickKeyDown(prev)}
-            className={`group absolute left-0 top-0 z-10 h-full w-1/2 cursor-pointer ${focusRing}`}
+            className="group absolute left-0 top-0 z-10 h-full w-1/2 cursor-pointer focus:outline-none focus-visible:outline-none"
           >
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-40">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white opacity-0 transition-opacity duration-300 group-focus-visible:opacity-80 [@media(hover:hover)]:group-hover:opacity-40">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6" />
               </svg>
@@ -122,9 +122,9 @@ export default function HeroSlider({ slides, catchphrase, since, subtext }: Prop
             aria-label="次の画像へ"
             onClick={next}
             onKeyDown={onClickKeyDown(next)}
-            className={`group absolute right-0 top-0 z-10 h-full w-1/2 cursor-pointer ${focusRing}`}
+            className="group absolute right-0 top-0 z-10 h-full w-1/2 cursor-pointer focus:outline-none focus-visible:outline-none"
           >
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-white opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-40">
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-white opacity-0 transition-opacity duration-300 group-focus-visible:opacity-80 [@media(hover:hover)]:group-hover:opacity-40">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
