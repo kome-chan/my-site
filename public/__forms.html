@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Netlify Forms 検出用</title>
+  </head>
+  <body>
+    <!--
+      Netlify がビルド時にフォームを検出するための静的ファイルです。
+      利用者には表示されません。項目を追加・変更する場合は、
+      components/JoinForm.tsx と同じ name をここにも追加してください。
+    -->
+    <form name="join" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="join" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="text" name="kana" />
+      <input type="email" name="email" />
+      <input type="tel" name="tel" />
+      <input type="text" name="graduationYear" />
+      <input type="text" name="faculty" />
+      <input type="text" name="company" />
+      <input type="text" name="position" />
+      <input type="text" name="referrer" />
+      <textarea name="message"></textarea>
+      <input type="checkbox" name="privacyConsent" />
+    </form>
+  </body>
+</html>
