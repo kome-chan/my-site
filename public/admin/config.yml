@@ -91,6 +91,18 @@ collections:
           - { label: "顔写真", name: "photo", widget: "image", required: false, hint: "正方形・500px以上推奨" }
           - { label: "メッセージ本文", name: "message", widget: "text", default: "", hint: "改行も反映されます" }
 
+      - file: "content/settings/vision.yml"
+        label: "方向性(キャッチコピー)"
+        name: "vision"
+        fields:
+          - label: "項目"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.label}} - {{fields.phrase}}"
+            fields:
+              - { label: "見出し", name: "label", widget: "string", hint: "例: ビジョン / 恩送り" }
+              - { label: "キャッチコピー", name: "phrase", widget: "string" }
+
       - file: "content/settings/activities.yml"
         label: "活動内容"
         name: "activities"
