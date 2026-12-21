@@ -138,9 +138,9 @@ export default async function Home() {
                   <span className="font-serif text-xs tracking-[0.3em] text-accent">03</span>
                   <span className="text-xs tracking-[0.3em] text-foreground/40">Message</span>
                 </div>
-                {/* 見出し・リード文と写真 */}
-                <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12">
-                  <div className="flex flex-col gap-5">
+                <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12">
+                  {/* 見出し・リード文・本文: 1段組み。行長を抑えて読みやすさを保つ */}
+                  <div className="flex max-w-3xl flex-col gap-6">
                     <h3 className="font-serif text-2xl font-medium leading-snug text-foreground">
                       会長メッセージ
                     </h3>
@@ -155,8 +155,17 @@ export default async function Home() {
                         {chairmanLead}
                       </p>
                     )}
+                    {chairmanBody.map((paragraph, index) => (
+                      <p
+                        key={index}
+                        className="whitespace-pre-line text-base leading-[1.9] text-foreground/80"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
                   </div>
-                  <div className="flex flex-row items-center gap-5 md:w-56 md:flex-col md:items-start md:gap-4">
+                  {/* 署名と写真 */}
+                  <div className="flex flex-row items-center gap-5 md:sticky md:top-28 md:w-56 md:flex-col md:items-start md:gap-4">
                     {chairmanSettings.photo && (
                       <img
                         src={chairmanSettings.photo}
@@ -171,18 +180,6 @@ export default async function Home() {
                       </p>
                     </div>
                   </div>
-                </div>
-
-                {/* 本文: 画面が広いときは2段組みにして縦の長さを抑える */}
-                <div className="lg:columns-2 lg:gap-14">
-                  {chairmanBody.map((paragraph, index) => (
-                    <p
-                      key={index}
-                      className="mb-5 break-inside-avoid whitespace-pre-line text-sm leading-loose text-foreground/70 last:mb-0"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
                 </div>
               </article>
             </div>
